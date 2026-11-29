@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<title>20’s | Elegance Never Fades</title>
+<style>
+:root{--cream:#f7f3eb;--chocolate:#382719;--sand:#e9dfcf;--muted:#786b5f;--line:#ded3c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--chocolate);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font: bold 30px Georgia,serif;letter-spacing:3px}
+nav{display:flex;align-items:center;gap:15px;font-size:13px;flex-wrap:wrap}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--sand);text-align:center;padding:78px 18px}
+.hero h1{font:normal clamp(36px,7vw,62px) Georgia,serif;margin:0 0 14px}
+.hero p{letter-spacing:2px;font-size:12px}
+.btn,.primary{display:inline-block;background:var(--chocolate);color:white;border:0;padding:13px 20px}
+.hero .btn{margin-top:15px}
+.section{padding:44px 5%;max-width:1250px;margin:auto}
+.section-title{text-align:center;font:normal 28px Georgia,serif;letter-spacing:2px;margin:0 0 25px}
+.categories{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.categories button,.secondary{background:transparent;color:var(--chocolate);border:1px solid var(--chocolate);padding:9px 14px}
+.categories button.active,.secondary.active{background:var(--chocolate);color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:#fff;padding:10px;min-width:0}
+.product img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}
+.product h3{font-size:14px;margin:10px 0 6px}
+.price{font-weight:bold;font-size:14px}
+.product select{margin-top:10px}
+.product button{width:100%;margin-top:8px}
+.panel{background:#fff;padding:18px;margin:15px 0;border:1px solid #eee}
+input,select,textarea{display:block;width:100%;padding:12px;margin:7px 0 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--chocolate)}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;font-weight:bold}
+.primary{width:100%;padding:13px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.cart-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+.cart-item button{padding:6px 9px}
+.hidden{display:none!important}
+.status{padding:10px;background:#f4eee5;margin:10px 0;font-size:13px;overflow-wrap:anywhere}
+footer{background:var(--chocolate);color:white;text-align:center;padding:35px 18px;margin-top:35px}
+footer p{font-size:13px;line-height:1.7}
+.notice{font-size:13px;line-height:1.6}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{width:auto}
+hr{border:0;border-top:1px solid #eee;margin:18px 0}
+@media(min-width:760px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.section{padding:55px 7%}.hero{padding:110px 20px}}
+@media(max-width:520px){header{align-items:flex-start}nav{justify-content:flex-end;gap:9px;font-size:11px}.logo{font-size:25px}.section{padding:35px 4%}.product{padding:7px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">20’s</a>
+  <nav>
+    <a href="#shop">Shop</a><a href="#fit">Fit Finder</a><a href="#track">Track</a><a href="#cart">Bag (<span id="bagCount">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Elegance Never Fades.</h1>
+  <p>DEFINE YOUR STYLE. OWN YOUR ERA.</p>
+  <a class="btn" href="#shop">SHOP NOW</a>
+</section>
+
+<section class="section" id="shop">
+  <h2 class="section-title">THE SIGNATURE</h2>
+  <div class="categories" id="categories">
+    <button class="active" data-category="All">All</button>
+    <button data-category="Shirts">Shirts</button>
+    <button data-category="T-Shirts">T-Shirts</button>
+    <button data-category="Trousers">Trousers</button>
+    <button data-category="Pants">Pants</button>
+  </div>
+  <div id="products" class="products"><p>Loading products...</p></div>
+  <p class="small" id="productMessage"></p>
+</section>
+
+<section class="section" id="cart">
+  <h2 class="section-title">YOUR BAG</h2>
+  <div class="panel">
+    <div id="cartItems">Your bag is empty.</div>
+    <h3 id="cartTotal">Product total: ৳0</h3>
+    <button class="primary" id="checkoutButton">PROCEED TO CHECKOUT</button>
+  </div>
+</section>
+
+<section class="section" id="checkout">
+  <h2 class="section-title">CHECKOUT</h2>
+  <div class="panel">
+    <p class="notice">Delivery charge advance: send payment to <strong>01602540822</strong> (bKash/Nagad Personal). The remaining product amount is payable on delivery. The delivery amount is verified manually before order confirmation.</p>
+    <form id="checkoutForm">
+      <label>Full name</label><input name="customer_name" required autocomplete="name">
+      <label>Phone number</label><input name="phone" required inputmode="tel" autocomplete="tel">
+      <label>Full delivery address</label><textarea name="address" required autocomplete="street-address"></textarea>
+      <label>Delivery area</label>
+      <select name="delivery_area" required><option value="Dhaka">Inside Dhaka</option><option value="Outside Dhaka">Outside Dhaka</option></select>
+      <label>Parcel weight (kg)</label><input name="weight_kg" type="number" min="0.1" step="0.1" value="1" required>
+      <label>Advance payment method</label>
+      <select name="payment_method" required><option value="">Choose method</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
+      <label>Sender number</label><input name="sender_number" required inputmode="tel">
+      <label>Transaction ID</label><input name="transaction_id" required>
+      <p class="small">Please pay the delivery charge first, then enter the sender number and transaction ID above. Do not submit false payment details.</p>
+      <button class="primary" type="submit" id="placeOrderButton">PLACE ORDER</button>
+    </form>
+    <div id="checkoutResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="track">
+  <h2 class="section-title">TRACK YOUR ORDER</h2>
+  <div class="panel">
+    <form id="trackForm">
+      <label>Order ID</label><input name="order_id" required>
+      <label>Phone number used for order</label><input name="phone" required inputmode="tel">
+      <button class="primary" type="submit">TRACK ORDER</button>
+    </form>
+    <div id="trackResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="fit">
+  <h2 class="section-title">20’s FIT FINDER</h2>
+  <div class="panel">
+    <p class="small">Enter your measurements for an approximate size suggestion. Always compare with the product’s size chart if available.</p>
+    <label>Height (cm)</label><input id="fitHeight" type="number" min="1" placeholder="Example: 170">
+    <label>Weight (kg)</label><input id="fitWeight" type="number" min="1" placeholder="Example: 65">
+    <label>Chest (inches)</label><input id="fitChest" type="number" min="1" placeholder="Example: 38">
+    <button class="primary" id="fitButton" type="button">FIND MY SIZE</button>
+    <h3 id="fitResult"></h3>
+  </div>
+</section>
+
+<section class="section" id="admin">
+  <h2 class="section-title">ADMIN PANEL</h2>
+  <div class="panel">
+    <div id="adminLogin">
+      <p class="small">Admin access</p>
+      <input id="adminPassword" type="password" placeholder="Admin password" autocomplete="current-password">
+      <button class="primary" id="loginButton" type="button">LOGIN</button>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <div class="admin-actions">
+        <button class="secondary" id="refreshAdmin" type="button">Refresh data</button>
+        <button class="secondary" id="logoutButton" type="button">Logout</button>
+      </div>
+      <hr>
+      <h3 id="productFormTitle">Add product</h3>
+      <form id="productForm">
+        <input name="name" placeholder="Product name" required>
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price (BDT)" required>
+        <input name="image" placeholder="Product image URL (https://...)">
+        <select name="category"><option>Shirts</option><option>T-Shirts</option><option>Trousers</option><option>Pants</option></select>
+        <select name="collection"><option>THE SIGNATURE</option><option>THE ESSENTIALS</option></select>
+        <textarea name="description" placeholder="Description"></textarea>
+        <input name="sizes" value="S,M,L,XL" placeholder="Sizes: S,M,L,XL">
+        <input name="stock" type="number" min="0" value="10" placeholder="Stock">
+        <div class="admin-actions">
+          <button class="primary" type="submit" id="saveProductButton">ADD PRODUCT</button>
+          <button class="secondary hidden" type="button" id="cancelEditButton">Cancel edit</button>
+        </div>
+      </form>
+      <h3>Products</h3><div id="adminProducts">Loading...</div>
+      <hr>
+      <h3>Orders</h3><div id="adminOrders">Loading...</div>
+      <p class="small">Payment approval/decline and QR-code settings are not included in this admin screen yet. Verify incoming advance payments manually before confirming orders.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">20’s</div>
+  <p>Elegance Never Fades.</p>
+  <p>For orders and support: WhatsApp 01602540822</p>
+  <p>© 20’s. All Rights Reserved.</p>
+</footer>
+
+<script>
+"use strict";
+const API = "";
+const CART_KEY = "20s-cart";
+let products = [];
+let cart = loadCart();
+let isAdmin = false;
+let editingProductId = null;
+
+function $(id){ return document.getElementById(id); }
+function money(value){ return "৳" + Number(value || 0).toLocaleString("en-BD"); }
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+function loadCart(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(x => x && x.id) : [];
+  }catch(e){ return []; }
+}
+function saveCart(){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  renderCart();
+}
+async function api(path, options){
+  options = options || {};
+  const headers = Object.assign({}, options.headers || {});
+  if(options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const response = await fetch(API + path, Object.assign({}, options, {
+    credentials:"same-origin",
+    headers:headers
+  }));
+  const data = await response.json().catch(function(){ return {}; });
+  if(!response.ok) throw new Error(data.error || data.message || ("Request failed (" + response.status + ")"));
+  return data;
+}
+function listFrom(data, key){
+  if(Array.isArray(data)) return data;
+  if(data && Array.isArray(data[key])) return data[key];
+  return [];
+}
+
+async function loadProducts(){
+  $("products").innerHTML = "<p>Loading products...</p>";
+  try{
+    const data = await api("/api/products");
+    products = listFrom(data, "products");
+    renderProducts(products);
+  }catch(error){
+    $("products").innerHTML = "<p>Products could not be loaded. Please try again later.</p>";
+    $("productMessage").textContent = error.message;
+  }
+}
+function renderProducts(items){
+  if(!items.length){
+    $("products").innerHTML = "<p>No products available yet. Please check back soon.</p>";
+    return;
+  }
+  $("products").innerHTML = items.map(function(p, index){
+    const sizes = String(p.sizes || "S,M,L,XL").split(",").map(s => s.trim()).filter(Boolean);
+    const image = p.image ? escapeHTML(p.image) : "";
+    return '<article class="product">' +
+      (image ? '<img src="' + image + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<div style="aspect-ratio:3/4;background:#eee"></div>') +
+      '<h3>' + escapeHTML(p.name) + '</h3>' +
+      '<div class="price">' + money(p.price) + '</div>' +
+      '<select aria-label="Choose size" id="size-' + index + '">' +
+      sizes.map(s => '<option value="' + escapeHTML(s) + '">' + escapeHTML(s) + '</option>').join("") +
+      '</select>' +
+      '<button class="primary add-button" type="button" data-index="' + index + '">ADD TO BAG</button>' +
+      '</article>';
+  }).join("");
+  $("products").querySelectorAll(".add-button").forEach(function(button){
+    button.addEventListener("click", function(){
+      const p = products[Number(button.dataset.index)];
+      const size = $("size-" + button.dataset.index).value;
+      addToCart(p, size);
+    });
+  });
+}
+function addToCart(product, size){
+  if(!product) return;
+  const found = cart.find(x => String(x.id) === String(product.id) && x.size === size);
+  if(found) found.qty = Number(found.qty || 1) + 1;
+  else cart.push({id:product.id,name:product.name,price:Number(product.price),size:size,qty:1});
+  saveCart();
+  alert("Added to your bag.");
+}
+function renderCart(){
+  let total = 0;
+  let count = 0;
+  if(!cart.length) $("cartItems").textContent = "Your bag is empty.";
+  else{
+    $("cartItems").innerHTML = cart.map(function(item, index){
+      const qty = Math.max(1, Number(item.qty || 1));
+      const line = Number(item.price || 0) * qty;
+      total += line; count += qty;
+      return '<div class="cart-item"><div><strong>' + escapeHTML(item.name) + '</strong><br><span class="small">Size: ' + escapeHTML(item.size || "Not selected") + ' · Qty: ' + qty + '</span></div><div>' + money(line) + '<br><button class="secondary remove-item" type="button" data-index="' + index + '">Remove</button></div></div>';
+    }).join("");
+    $("cartItems").querySelectorAll(".remove-item").forEach(function(button){
+      button.addEventListener("click", function(){
+        cart.splice(Number(button.dataset.index), 1); saveCart();
+      });
+    });
+  }
+  $("cartTotal").textContent = "Product total: " + money(total);
+  $("bagCount").textContent = String(count);
+}
+$("categories").addEventListener("click", function(event){
+  const button = event.target.closest("button[data-category]");
+  if(!button) return;
+  $("categories").querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  const category = button.dataset.category;
+  renderProducts(category === "All" ? products : products.filter(p => p.category === category));
+});
+$("checkoutButton").addEventListener("click", function(){
+  if(!cart.length){ alert("Your bag is empty."); return; }
+  $("checkout").scrollIntoView({behavior:"smooth"});
+});
+
+$("checkoutForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+  if(!cart.length){ alert("Your bag is empty."); return; }
+  const form = event.currentTarget;
+  const payload = Object.fromEntries(new FormData(form).entries());
+  payload.weight_kg = Number(payload.weight_kg);
+  payload.items = cart.map(item => ({product_id:item.id, quantity:Number(item.qty || 1), size:item.size || ""}));
+  $("placeOrderButton").disabled = true;
+  $("checkoutResult").textContent = "Submitting your order...";
+  try{
+    const result = await api("/api/orders", {method:"POST", body:JSON.stringify(payload)});
+    const orderId = result.order_id || result.id || "Please contact us";
+    cart = []; saveCart(); form.reset();
+    $("checkoutResult").innerHTML = '<div class="status"><strong>Order submitted.</strong><br>Order ID: <strong>' + escapeHTML(orderId) + '</strong><br>Product amount: ' + money(result.subtotal) + '<br>Delivery charge: ' + money(result.delivery_charge) + '<br>Cash on delivery: ' + money(result.cod_amount) + '<br>Please save your Order ID. Your advance payment will be checked manually.</div>';
+  }catch(error){
+    $("checkoutResult").textContent = "Order could not be submitted: " + error.message;
+  }finally{$("placeOrderButton").disabled = false;}
+});
+
+$("trackForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+  $("trackResult").textContent = "Searching...";
+  try{
+    const data = await api("/api/orders/track?order_id=" + encodeURIComponent(values.order_id) + "&phone=" + encodeURIComponent(values.phone));
+    const order = data.order || data;
+    const tracking = Array.isArray(data.tracking) ? data.tracking : [];
+    $("trackResult").innerHTML = '<div class="status"><strong>Order ' + escapeHTML(order.id || values.order_id) + '</strong><br>Order status: ' + escapeHTML(order.order_status || "Pending") + '<br>Payment status: ' + escapeHTML(order.payment_status || "Pending") +
+      (tracking.length ? '<hr>' + tracking.map(t => '<p>' + escapeHTML(t.status) + ' — ' + escapeHTML(t.created_at || "") + (t.note ? '<br>' + escapeHTML(t.note) : '') + '</p>').join("") : '') + '</div>';
+  }catch(error){ $("trackResult").textContent = error.message; }
+});
+
+$("fitButton").addEventListener("click", function(){
+  const height = Number($("fitHeight").value);
+  const weight = Number($("fitWeight").value);
+  const chest = Number($("fitChest").value);
+  if(!height || !weight || !chest || height <= 0 || weight <= 0 || chest <= 0){
+    $("fitResult").textContent = "Please enter all three measurements.";
+    return;
+  }
+  let size = chest <= 36 ? "S" : chest <= 38 ? "M" : chest <= 40 ? "L" : chest <= 42 ? "XL" : "XXL";
+  const bmi = weight / ((height / 100) ** 2);
+  if(bmi >= 30 && size === "S") size = "M";
+  else if(bmi >= 30 && size === "M") size = "L";
+  $("fitResult").textContent = "Suggested size: " + size + " (approximate)";
+});
+
+async function adminLogin(){
+  const password = $("adminPassword").value;
+  if(!password){alert("Enter admin password.");return;}
+  $("loginButton").disabled = true;
+  try{
+    await api("/api/admin/login", {method:"POST", body:JSON.stringify({password:password})});
+    isAdmin = true;
+    $("adminLogin").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    await loadAdmin();
+  }catch(error){alert("Login failed: " + error.message);}
+  finally{$("loginButton").disabled = false;}
+}
+$("loginButton").addEventListener("click", adminLogin);
+$("adminPassword").addEventListener("keydown", function(e){if(e.key === "Enter") adminLogin();});
+async function adminLogout(){
+  try{await api("/api/admin/logout", {method:"POST"});}catch(e){}
+  isAdmin = false;
+  $("adminPanel").classList.add("hidden");
+  $("adminLogin").classList.remove("hidden");
+  $("adminPassword").value = "";
+}
+$("logoutButton").addEventListener("click", adminLogout);
+$("refreshAdmin").addEventListener("click", loadAdmin);
+
+async function loadAdmin(){
+  if(!isAdmin) return;
+  $("adminProducts").textContent = "Loading products...";
+  $("adminOrders").textContent = "Loading orders...";
+  try{
+    const data = await api("/api/admin/products");
+    const items = listFrom(data, "products");
+    $("adminProducts").innerHTML = items.length ? items.map(function(p){
+      return '<div class="panel"><strong>' + escapeHTML(p.name) + '</strong><br>' + money(p.price) + ' · Stock: ' + escapeHTML(p.stock) +
+        '<div class="admin-actions" style="margin-top:9px"><button class="secondary edit-product" type="button" data-id="' + escapeHTML(p.id) + '">Edit</button><button class="secondary delete-product" type="button" data-id="' + escapeHTML(p.id) + '">Delete</button></div></div>';
+    }).join("") : "No products in database yet.";
+    $("adminProducts").querySelectorAll(".edit-product").forEach(b => b.addEventListener("click", () => startEdit(b.dataset.id, items)));
+    $("adminProducts").querySelectorAll(".delete-product").forEach(b => b.addEventListener("click", () => deleteProduct(b.dataset.id)));
+  }catch(error){$("adminProducts").textContent = error.message;}
+  try{
+    const data = await api("/api/admin/orders");
+    const orders = listFrom(data, "orders");
+    $("adminOrders").innerHTML = orders.length ? orders.map(function(order){
+      const id = String(order.id || "");
+      const statuses = ["Pending Payment","Pending Payment Verification","Confirmed","Processing","Shipped","Delivered","Cancelled"];
+      return '<div class="panel"><strong>Order: ' + escapeHTML(id) + '</strong><p>' + escapeHTML(order.customer_name || "") + ' · ' + escapeHTML(order.phone || "") + '</p><p>Amount: ' + money(order.total_amount) + ' · Status: ' + escapeHTML(order.order_status || "") + '</p><select class="order-status" data-id="' + escapeHTML(id) + '">' +
+        statuses.map(s => '<option value="' + escapeHTML(s) + '"' + (order.order_status === s ? " selected" : "") + '>' + escapeHTML(s) + '</option>').join("") +
+        '</select><button class="secondary update-order" type="button" data-id="' + escapeHTML(id) + '">Update status</button></div>';
+    }).join("") : "No orders yet.";
+    $("adminOrders").querySelectorAll(".update-order").forEach(b => b.addEventListener("click", () => updateOrderStatus(b.dataset.id)));
+  }catch(error){$("adminOrders").textContent = error.message;}
+}
+function startEdit(id, items){
+  const p = items.find(x => String(x.id) === String(id));
+  if(!p) return;
+  editingProductId = p.id;
+  const form = $("productForm");
+  ["name","price","image","category","collection","description","sizes","stock"].forEach(key => {
+    if(form.elements[key]) form.elements[key].value = p[key] ?? "";
+  });
+  $("productFormTitle").textContent = "Edit product";
+  $("saveProductButton").textContent = "SAVE CHANGES";
+  $("cancelEditButton").classList.remove("hidden");
+  form.scrollIntoView({behavior:"smooth"});
+}
+function resetProductForm(){
+  editingProductId = null;
+  $("productForm").reset();
+  $("productForm").elements.sizes.value = "S,M,L,XL";
+  $("productForm").elements.stock.value = "10";
+  $("productFormTitle").textContent = "Add product";
+  $("saveProductButton").textContent = "ADD PRODUCT";
+  $("cancelEditButton").classList.add("hidden");
+}
+$("cancelEditButton").addEventListener("click", resetProductForm);
+$("productForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+  const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
+  payload.price = Number(payload.price);
+  payload.stock = Number(payload.stock);
+  const editing = editingProductId !== null;
+  if(!editing) payload.id = "p" + Date.now();
+  $("saveProductButton").disabled = true;
+  try{
+    await api(editing ? "/api/admin/products/" + encodeURIComponent(editingProductId) : "/api/admin/products", {
+      method:editing ? "PUT" : "POST",
+      body:JSON.stringify(payload)
+    });
+    alert(editing ? "Product updated." : "Product added.");
+    resetProductForm();
+    await loadAdmin();
+    await loadProducts();
+  }catch(error){alert("Could not save product: " + error.message);}
+  finally{$("saveProductButton").disabled = false;}
+});
+async function deleteProduct(id){
+  if(!confirm("Are you sure you want to delete this product?")) return;
+  try{
+    await api("/api/admin/products/" + encodeURIComponent(id), {method:"DELETE"});
+    await loadAdmin(); await loadProducts();
+  }catch(error){alert(error.message);}
+}
+async function updateOrderStatus(id){
+  const select = Array.from(document.querySelectorAll(".order-status")).find(x => x.dataset.id === id);
+  if(!select) return;
+  try{
+    await api("/api/admin/orders/" + encodeURIComponent(id) + "/status", {
+      method:"PUT", body:JSON.stringify({status:select.value})
+    });
+    alert("Order status updated.");
+    await loadAdmin();
+  }catch(error){alert(error.message);}
+}
+
+loadProducts();
+renderCart();
+</script>
+</body>
+</html>
