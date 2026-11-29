@@ -371,20 +371,4 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
-} catch (error) {
-
-      console.error("20s Store API error:", error);
-
-      return json({
-
-        success: false,
-
-        message: "Server error. Please try again."
-
-      }, 500);
-
-    }
-
-  }
-
-};
+} 
