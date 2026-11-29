@@ -414,6 +414,210 @@ footer p{font-size:13px;line-height:1.8}
 
 </section>
 
-</body>
+<section class="section" id="checkout">
 
-</html>
+ <h2 class="section-title">CHECKOUT</h2>
+
+ <div class="panel">
+
+  <form id="checkoutForm">
+
+   <input name="customer_name" placeholder="Your Name" required>
+
+   <input name="phone" placeholder="Phone Number" required>
+
+   <textarea name="address" placeholder="Full Delivery Address" required></textarea>
+
+   <label>Delivery Area</label>
+
+   <select name="delivery_area" required>
+
+    <option value="Dhaka">Inside Dhaka</option>
+
+    <option value="Outside Dhaka">Outside Dhaka</option>
+
+   </select>
+
+   <label>Parcel Weight (KG)</label>
+
+   <input name="weight_kg" type="number" min="0.1" step="0.1" value="1" required>
+
+   <h3>Delivery Advance Payment</h3>
+
+   <p>Send delivery charge advance to:</p>
+
+   <p><strong>01602540822</strong></p>
+
+   <p class="small">bKash / Nagad Personal</p>
+
+   <select name="payment_method" required>
+
+    <option value="">Select Payment Method</option>
+
+    <option value="bKash">bKash</option>
+
+    <option value="Nagad">Nagad</option>
+
+   </select>
+
+   <input name="sender_number" placeholder="Sender Number" required>
+
+   <input name="transaction_id" placeholder="Transaction ID" required>
+
+   <p class="small">
+
+    Delivery charge must be paid in advance.
+
+    Remaining product amount will be Cash on Delivery.
+
+   </p>
+
+   <button class="primary" type="submit">PLACE ORDER</button>
+
+  </form>
+
+  <div id="checkoutResult"></div>
+
+ </div>
+
+</section>
+
+<section class="section" id="track">
+
+ <h2 class="section-title">TRACK YOUR ORDER</h2>
+
+ <div class="panel">
+
+  <form id="trackForm">
+
+   <input name="order_id" placeholder="Order ID" required>
+
+   <input name="phone" placeholder="Phone Number" required>
+
+   <button class="primary" type="submit">TRACK ORDER</button>
+
+  </form>
+
+  <div id="trackResult"></div>
+
+ </div>
+
+</section>
+
+<section class="section" id="fit">
+
+ <h2 class="section-title">20’s FIT FINDER</h2>
+
+ <div class="panel">
+
+  <p class="small">Enter your measurements for an approximate size suggestion.</p>
+
+  <label>Height (cm)</label>
+
+  <input id="fitHeight" type="number" placeholder="Example: 170">
+
+  <label>Weight (kg)</label>
+
+  <input id="fitWeight" type="number" placeholder="Example: 65">
+
+  <label>Chest (inches)</label>
+
+  <input id="fitChest" type="number" placeholder="Example: 38">
+
+  <button class="primary" onclick="findSize()">FIND MY SIZE</button>
+
+  <h3 id="fitResult"></h3>
+
+ </div>
+
+</section>
+
+<section class="section" id="admin">
+
+ <h2 class="section-title">ADMIN PANEL</h2>
+
+ <div class="panel">
+
+  <div id="adminLogin">
+
+   <input id="adminPassword" type="password" placeholder="Admin Password">
+
+   <button class="primary" onclick="adminLogin()">LOGIN</button>
+
+  </div>
+
+  <div id="adminPanel" class="hidden">
+
+   <h3>Dashboard</h3>
+
+   <button class="secondary" onclick="loadAdmin()">Refresh Data</button>
+
+   <button class="secondary" onclick="adminLogout()">Logout</button>
+
+   <h3>Add Product</h3>
+
+   <form id="productForm">
+
+    <input name="name" placeholder="Product Name" required>
+
+    <input name="price" type="number" placeholder="Price" required>
+
+    <input name="image" placeholder="Product Image URL">
+
+    <select name="category">
+
+     <option>Shirts</option>
+
+     <option>T-Shirts</option>
+
+     <option>Trousers</option>
+
+     <option>Pants</option>
+
+    </select>
+
+    <select name="collection">
+
+     <option>THE SIGNATURE</option>
+
+     <option>THE ESSENTIALS</option>
+
+    </select>
+
+    <textarea name="description" placeholder="Description"></textarea>
+
+    <input name="sizes" value="S,M,L,XL" placeholder="Sizes: S,M,L,XL">
+
+    <input name="stock" type="number" value="10" placeholder="Stock">
+
+    <button class="primary" type="submit">ADD PRODUCT</button>
+
+   </form>
+
+   <h3>Products</h3>
+
+   <div id="adminProducts">Loading...</div>
+
+   <h3>Orders</h3>
+
+   <div id="adminOrders">Loading...</div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<footer>
+
+ <div class="logo">20’s</div>
+
+ <p>Elegance Never Fades.</p>
+
+ <p>For orders and support</p>
+
+ <p>WhatsApp: 01602540822</p>
+
+ <p>© 20’s. All Rights Reserved.</p>
+
+</footer>
