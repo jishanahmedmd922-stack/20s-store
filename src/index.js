@@ -1,4 +1,4 @@
-data, status = 200, extraHeaders = {}) {
+function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
     status,
     headers: {
