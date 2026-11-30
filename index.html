@@ -965,3 +965,37 @@ document.getElementById("productForm").addEventListener("submit", async e => {
     alert(err.message);
   }
 });
+document.getElementById("checkoutForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  document.getElementById("checkoutResult").textContent =
+    "Checkout is not enabled yet. Order and payment verification are being connected.";
+});
+
+document.getElementById("trackForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  document.getElementById("trackResult").textContent =
+    "Order tracking is being connected. Please check back soon.";
+});
+
+(async function startStore() {
+  renderCart();
+  await loadProducts();
+
+  try {
+    await api("/api/admin/me");
+
+    document.getElementById("adminLogin")
+      .classList.add("hidden");
+
+    document.getElementById("adminPanel")
+      .classList.remove("hidden");
+
+    await loadAdmin();
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
