@@ -798,3 +798,56 @@ function showCheckout() {
   document.getElementById("checkout")
     .scrollIntoView({behavior:"smooth"});
 }
+function findSize() {
+  const h = Number(document.getElementById("fitHeight").value);
+  const w = Number(document.getElementById("fitWeight").value);
+  const c = Number(document.getElementById("fitChest").value);
+  const out = document.getElementById("fitResult");
+
+  if (!(h > 0 && w > 0 && c > 0)) {
+    out.textContent = "Please enter height, weight and chest.";
+    return;
+  }
+
+  let size = c <= 36 ? "S" :
+             c <= 38 ? "M" :
+             c <= 40 ? "L" :
+             c <= 42 ? "XL" : "XXL";
+
+  if (w / h > 0.42 && size === "M") size = "L";
+  if (w / h > 0.46 && size === "L") size = "XL";
+
+  out.textContent = "Suggested size: " + size +
+    " (Approximate recommendation)";
+}
+
+async function adminLogin() {
+  const password =
+    document.getElementById("adminPassword").value;
+
+  if (!password) {
+    alert("Enter admin password.");
+    return;
+  }
+
+  try {
+    await api("/api/admin/login", {
+      method: "POST",
+      body: JSON.stringify({password})
+    });
+
+    document.getElementById("adminLogin")
+      .classList.add("hidden");
+
+    document.getElementById("adminPanel")
+      .classList.remove("hidden");
+
+    document.getElementById("adminPassword").value = "";
+
+    await loadAdmin();
+    alert("Admin login successful.");
+
+  } catch (e) {
+    alert(e.message);
+  }
+}
