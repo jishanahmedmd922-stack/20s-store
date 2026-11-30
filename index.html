@@ -737,3 +737,64 @@ function renderProducts() {
     box.append(card);
   });
 }
+function filterProducts(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll("#categories button")
+    .forEach(b => b.classList.remove("active"));
+
+  if (button) button.classList.add("active");
+
+  renderProducts();
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  box.replaceChildren();
+
+  if (!cart.length) {
+    box.textContent = "Your bag is empty.";
+  } else {
+    cart.forEach((item, index) => {
+      const line = document.createElement("div");
+      line.className = "cart-item";
+
+      const info = document.createElement("span");
+      info.textContent =
+        item.name + " · " + item.size + " × " + item.qty;
+
+      const right = document.createElement("span");
+      right.textContent = money(item.price * item.qty) + " ";
+
+      const remove = document.createElement("button");
+      remove.className = "secondary";
+      remove.textContent = "Remove";
+
+      remove.onclick = () => {
+        cart.splice(index, 1);
+        saveCart();
+      };
+
+      right.append(remove);
+      line.append(info, right);
+      box.append(line);
+    });
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty, 0
+  );
+
+  document.getElementById("cartTotal").textContent =
+    "Total: " + money(total);
+}
+
+function showCheckout() {
+  if (!cart.length) {
+    alert("Your bag is empty. Add a product first.");
+    return;
+  }
+
+  document.getElementById("checkout")
+    .scrollIntoView({behavior:"smooth"});
+}
