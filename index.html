@@ -851,3 +851,92 @@ async function adminLogin() {
     alert(e.message);
   }
 }
+async function adminLogout() {
+  try {
+    await api("/api/admin/logout", {
+      method: "POST",
+      body: "{}"
+    });
+  } catch (e) {}
+
+  document.getElementById("adminPanel")
+    .classList.add("hidden");
+
+  document.getElementById("adminLogin")
+    .classList.remove("hidden");
+}
+
+async function loadAdmin() {
+  try {
+    const data = await api("/api/admin/products");
+    renderAdminProducts(data.products || []);
+
+    document.getElementById("adminOrders").textContent =
+      "Order management will be connected in the next step.";
+
+  } catch (e) {
+    document.getElementById("adminProducts").textContent =
+      e.message;
+  }
+}
+
+function renderAdminProducts(products) {
+  const box = document.getElementById("adminProducts");
+  box.replaceChildren();
+
+  if (!products.length) {
+    box.textContent = "No products added yet.";
+    return;
+  }
+
+  products.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const info = document.createElement("span");
+    info.textContent =
+      p.name + " — " + money(p.price) +
+      " · Stock: " + p.stock;
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Edit";
+
+    edit.onclick = async () => {
+      const name = prompt("Product name", p.name);
+      if (name === null) return;
+
+      const price = prompt("Price", p.price);
+      if (price === null) return;
+
+      const image = prompt("Image URL", p.image || "");
+      if (image === null) return;
+
+      const stock = prompt("Stock", p.stock);
+      if (stock === null) return;
+
+      try {
+        await api("/api/admin/products/" + encodeURIComponent(p.id), {
+          method: "PUT",
+          body: JSON.stringify({
+            ...p,
+            name,
+            price: Number(price),
+            image,
+            stock: Number(stock)
+          })
+        });
+
+        await loadAdmin();
+        await loadProducts();
+        alert("Product updated.");
+
+      } catch (e) {
+        alert(e.message);
+      }
+    };
+
+    row.append(info, edit);
+    box.append(row);
+  });
+}
