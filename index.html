@@ -660,3 +660,80 @@ async function api(path, options={}) {
   return data;
 
 }
+function saveCart() {
+  localStorage.setItem("20s_cart", JSON.stringify(cart));
+  renderCart();
+}
+
+async function loadProducts() {
+  const box = document.getElementById("products");
+  try {
+    const data = await api("/api/products");
+    allProducts = data.products || [];
+    renderProducts();
+  } catch (e) {
+    box.textContent = "Products could not be loaded. Please refresh.";
+  }
+}
+
+function renderProducts() {
+  const box = document.getElementById("products");
+  box.replaceChildren();
+
+  const list = currentCategory === "All"
+    ? allProducts
+    : allProducts.filter(p => p.category === currentCategory);
+
+  if (!list.length) {
+    box.textContent = "No products available.";
+    return;
+  }
+
+  list.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = p.image || "";
+    img.alt = p.name || "20's product";
+
+    const name = document.createElement("h3");
+    name.textContent = p.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = money(p.price);
+
+    const sizes = document.createElement("select");
+    String(p.sizes || "S,M,L,XL").split(",").forEach(s => {
+      const op = document.createElement("option");
+      op.value = s.trim();
+      op.textContent = s.trim();
+      sizes.append(op);
+    });
+
+    const btn = document.createElement("button");
+    btn.textContent = "ADD TO BAG";
+
+    btn.onclick = () => {
+      const found = cart.find(
+        x => x.id === p.id && x.size === sizes.value
+      );
+
+      if (found) found.qty++;
+      else cart.push({
+        id: p.id,
+        name: p.name,
+        price: Number(p.price),
+        size: sizes.value,
+        qty: 1
+      });
+
+      saveCart();
+      btn.textContent = "ADDED";
+    };
+
+    card.append(img, name, price, sizes, btn);
+    box.append(card);
+  });
+}
