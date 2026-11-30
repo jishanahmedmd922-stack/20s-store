@@ -621,3 +621,42 @@ footer p{font-size:13px;line-height:1.8}
  <p>© 20’s. All Rights Reserved.</p>
 
 </footer>
+<script>
+
+const API = "";
+
+let allProducts = [];
+
+let currentCategory = "All";
+
+let cart = JSON.parse(localStorage.getItem("20s_cart") || "[]");
+
+const money = n => "৳" + Number(n || 0).toLocaleString("en-BD");
+
+async function api(path, options={}) {
+
+  const res = await fetch(API + path, {
+
+    ...options,
+
+    credentials: "same-origin",
+
+    headers: {
+
+      "Content-Type": "application/json",
+
+      ...(options.headers || {})
+
+    }
+
+  });
+
+  const data = await res.json();
+
+  if (!res.ok || data.success === false)
+
+    throw new Error(data.message || "Request failed");
+
+  return data;
+
+}
