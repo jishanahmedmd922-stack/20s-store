@@ -117,8 +117,13 @@ hr{border:0;border-top:1px solid #eee;margin:18px 0}
   <h2 class="section-title">TRACK YOUR ORDER</h2>
   <div class="panel">
     <form id="trackForm">
-      <label>Order ID</label><input name="order_id" required>
-      <label>Phone number used for order</label><input name="phone" required inputmode="tel">
+      
+<label>Order ID</label>
+<input id="trackOrderId" name="order_id" required>
+
+<label>Phone number used for order</label>
+<input id="trackPhone" name="phone" required inputmode="tel">
+
       <button class="primary" type="submit">TRACK ORDER</button>
     </form>
     <div id="trackResult" aria-live="polite"></div>
