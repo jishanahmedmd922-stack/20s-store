@@ -940,8 +940,39 @@ function renderAdminProducts(products) {
     box.append(row);
   });
 }
-document.getElementById("productForm").addEventListener("submit", async e => {
+ 
+document.getElementById("trackForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  const result = document.getElementById("trackResult");
+  result.textContent = "Checking your order...";
+
+  const orderId = document.getElementById("trackOrderId").value.trim();
+  const phone = document.getElementById("trackPhone").value.trim();
+
+  try {
+    const data = await api(
+      `/api/orders/track?order_id=${encodeURIComponent(orderId)}&phone=${encodeURIComponent(phone)}`
+    );
+
+    if (!data.success) {
+      throw new Error(data.message || "Order not found");
+    }
+
+    const order = data.order;
+
+    result.textContent =
+      `Order ID: ${order.order_id}\n` +
+      `Status: ${order.status}\n` +
+      `Payment: ${order.payment_status}\n` +
+      `Product Amount: ৳${order.total_amount}\n` +
+      `Delivery Charge: ৳${order.delivery_charge}`;
+
+  } catch (error) {
+    result.textContent = error.message || "Could not track order";
+  }
+});
+
 
   const form = new FormData(e.currentTarget);
   const data = Object.fromEntries(form.entries());
@@ -974,9 +1005,6 @@ document.getElementById("checkoutForm").addEventListener("submit", e => {
 
 document.getElementById("trackForm").addEventListener("submit", e => {
   e.preventDefault();
-
-  document.getElementById("trackResult").textContent =
-    "Order tracking is being connected. Please check back soon.";
 });
 
 (async function startStore() {
