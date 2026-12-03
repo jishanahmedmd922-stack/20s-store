@@ -335,7 +335,18 @@ $("trackForm").addEventListener("submit", async function(event){
     const data = await api("/api/orders/track?order_id=" + encodeURIComponent(values.order_id) + "&phone=" + encodeURIComponent(values.phone));
     const order = data.order || data;
     const tracking = Array.isArray(data.tracking) ? data.tracking : [];
-    $("trackResult").innerHTML = '<div class="status"><strong>Order ' + escapeHTML(order.id || values.order_id) + '</strong><br>Order status: ' + escapeHTML(order.order_status || "Pending") + '<br>Payment status: ' + escapeHTML(order.payment_status || "Pending") +
+    
+$("trackResult").innerHTML =
+  '<div class="status"><strong>Order ' +
+  escapeHTML(order.order_id || order.id || values.order_id) +
+  '</strong><br>Order status: ' +
+  escapeHTML(order.status || "Pending") +
+  '<br>Payment status: ' +
+  escapeHTML(order.payment_status || "Pending") +
+  '<br>Product amount: ' + money(order.total_amount) +
+  '<br>Delivery charge: ' + money(order.delivery_charge) +
+  '</div>';
+
       (tracking.length ? '<hr>' + tracking.map(t => '<p>' + escapeHTML(t.status) + ' — ' + escapeHTML(t.created_at || "") + (t.note ? '<br>' + escapeHTML(t.note) : '') + '</p>').join("") : '') + '</div>';
   }catch(error){ $("trackResult").textContent = error.message; }
 });
